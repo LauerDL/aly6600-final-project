@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: fct_order_lines
+    description: "Grain: one row per item line on a customer order."
+    columns:
+      - name: order_line_key
+        description: >
+          Primary key of the line fact. Must be unique because (order_id, item_id) repeats
+          23 times in the source: a key that collided would make any join on it pair the
+          repeated lines with each other and double their revenue. Must not be null, since
+          a line without a key cannot be traced or deduplicated.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_key
+        description: >
+          Foreign key to the customer version valid on the order date. Not null, because a
+          NULL means the order date fell outside every SCD Type 2 range, and that line would
+          disappear from every report by customer city or loyalty tier. The relationships
+          test checks the key exists in dim_customer, so no revenue sits on an orphan key.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: order_status
+        description: >
+          Degenerate dimension. The source had five spellings (delivered, Delivered,
+          DELIVERED, cancelled, Cancelled). Every revenue query filters on 'delivered', so a
+          spelling the cleaning missed would silently drop that order's revenue.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'cancelled']
+
+  - name: fct_orders
+    description: "Grain: one row per customer order. Holds tip once per order."
+    columns:
+      - name: order_id
+        description: >
+          Primary key. Must be unique because this table exists to store each order's tip
+          exactly once; a duplicated order would add its tip twice and push the total back
+          toward the inflated 11,233.0 of the flat table.
+        data_tests:
+          - unique
+
+  - name: dim_customer
+    description: One row per customer version (SCD Type 2 on city, state, zip, loyalty_tier).
+    columns:
+      - name: customer_key
+        description: >
+          Surrogate key for dim_customer. Must be unique because this is the primary key:
+          duplicates would cause fan-out when fct_order_lines joins to this dimension,
+          inflating revenue aggregations by city or loyalty tier.
+        data_tests:
+          - unique

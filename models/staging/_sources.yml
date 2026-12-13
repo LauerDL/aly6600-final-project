@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: final_project
+    schema: final_project
+    tables:
+      - name: fp_orders
+      - name: fp_customers
+      - name: fp_drivers
+      - name: fp_menu_items
+      - name: fp_restaurants

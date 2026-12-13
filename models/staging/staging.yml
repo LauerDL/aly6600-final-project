@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: One row per source order line (5,011 rows, 2,600 orders), values standardised.
+  - name: stg_customers
+    description: One row per customer (200). Feeds snap_customers.
+  - name: stg_drivers
+    description: One row per driver (30).
+  - name: stg_menu_items
+    description: One row per menu item (214).
+  - name: stg_restaurants
+    description: One row per restaurant record (42, including duplicates 41 and 42).
