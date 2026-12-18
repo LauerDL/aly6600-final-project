@@ -113,7 +113,7 @@ The dashboard was built in Power BI Desktop, connected to the star schema in the
 - View 3, orders per customer and average order value by loyalty tier: do higher tiers order more often or spend more?
 - Slicers: customer city and loyalty tier (both from dim_customer).
 
-The tier comparison uses the loyalty tier from the customer version that was valid when each order was placed. February 2025 is left out of the monthly trend because the data stops early that month. The highlighted finding is that higher tiers do not order more: Bronze customers average 11.66 delivered orders, Silver 11.64 and Gold 11.23, and average order value stays between about 35 and 37 dollars for all three tiers.
+The tier comparison uses the loyalty tier from the customer version that was valid when each order was placed. The whole page covers the 13 full months from January 2024 to January 2025; February 2025 is filtered out because the data stops early that month. The highlighted finding is that higher tiers do not order more: Bronze and Silver customers average about 11.6 delivered orders each and Gold about 11.1, Gold has the highest cancellation rate (12.3% against 10.7% for Bronze), and average order value stays between 35.11 and 37.17 dollars for all three tiers.
 
 ![Dashboard](docs/dashboard.png)
 
